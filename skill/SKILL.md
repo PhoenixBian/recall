@@ -17,7 +17,7 @@ Trigger when the user wants to:
 - **Inspect what was discussed** in a previous session without resuming
 
 Sample triggers:
-- "/recall 卖课长文"
+- "/recall postgres index"
 - "find the session where we discussed the auth refactor"
 - "我之前问过你 React hydration 的问题，那个对话在哪？"
 - "list my last 10 Claude sessions"

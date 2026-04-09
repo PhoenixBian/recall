@@ -4,19 +4,19 @@
 
 Claude Code 自带的 `/resume` 难用，几十几百个会话堆在项目目录下，没办法按"我当时说过什么"去找。**recall** 把 `~/.claude/projects/` 下面所有 `.jsonl` 日志全部索引到 SQLite，然后给你**三个入口**找到并跳回任意一次会话。
 
-```
-$ recall 卖课长文
-== 搜「卖课长文」：3 个匹配会话 ==
-[ 1] 2026-04-02  Claude          (131条)  https://www.douyin.com/article/76237...
-     ↳ …business 的 description 已经更新了，包含了"卖课长文"…
-[ 2] 2026-04-03  Claude          ( 35条)  /卖课长文 自洽，就是在织一张网…
-     ↳ …汇总.md](6-Output/2026-04-03/商人-卖课长文批量/00_汇总.md)…
-[ 3] 2026-04-04  Claude          (351条)  /Users/foo/Downloads/肖师傅AI…
-     ↳ …`/卖课长文` | 给标题或对标文章，直接产出耶鲁课程软文长文…
+```text
+$ recall postgres index
+== 搜「postgres + index」：3 个匹配会话 ==
+[ 1] 2026-04-02  myapp           ( 47条)  数据库慢查询排查，需要给 orders 表加索引...
+     ↳ …这个 query 全表扫描，应该在 (user_id, created_at) 上建一个复合 index…
+[ 2] 2026-04-05  data-pipeline   ( 18条)  Postgres 14 升 16 之后某些 query 变慢了...
+     ↳ …pg_stat_statements 显示这条 SELECT 没走 index，需要 ANALYZE 一下…
+[ 3] 2026-04-08  myapp           (123条)  迁移 mysql → postgres，索引策略...
+     ↳ …mysql 的 covering index 在 postgres 里行为不一样，要改成 INCLUDE…
 
 选择 [1-3] 或 q 退出: 1
 → 2026-04-02  9464b5c0-ddc0-4137-921e-f993c489a72b
-   cwd: /Users/foo/Desktop/Claude
+   cwd: /Users/you/Code/myapp
 [当前终端立刻进入会话，接着聊]
 ```
 
@@ -191,8 +191,8 @@ CREATE VIRTUAL TABLE messages_fts USING fts5(content, ...);
 
 如果你正在 Claude Code 里聊天，突然想起"我之前聊过这个"，可以直接说：
 
-```
-/recall 卖课长文
+```text
+/recall postgres index
 ```
 
 或者更口语：
