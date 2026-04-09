@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>recall — Claude Code session search</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- LIST VIEW -->
+<div id="view-list">
+    <header class="list-header">
+        <div class="brand">recall</div>
+        <input type="search" id="q" placeholder="搜索关键词，空格分隔多个关键词 AND…" autofocus>
+        <select id="project-filter">
+            <option value="">所有项目</option>
+        </select>
+        <span id="count">—</span>
+    </header>
+    <main id="results"></main>
+    <div id="loader" hidden>加载中…</div>
+    <div id="end-marker" hidden>— 没有更多结果 —</div>
+</div>
+
+<!-- DETAIL VIEW -->
+<div id="view-detail" hidden>
+    <header class="detail-header">
+        <button id="back-btn" title="返回 (Esc)">←</button>
+        <div class="detail-meta">
+            <div class="detail-title"></div>
+            <div class="detail-sub"></div>
+        </div>
+        <button id="resume-btn" class="primary">在终端打开</button>
+    </header>
+    <main id="conversation"></main>
+</div>
+
+<div id="toast"></div>
+
+<template id="row-tpl">
+    <article class="row" tabindex="0">
+        <div class="meta">
+            <span class="date"></span>
+            <span class="project"></span>
+            <span class="msgs"></span>
+            <span class="archived" hidden>📦</span>
+        </div>
+        <div class="first"></div>
+        <div class="snippet" hidden></div>
+        <div class="path" hidden></div>
+    </article>
+</template>
+
+<template id="msg-tpl">
+    <div class="msg">
+        <div class="msg-role"></div>
+        <div class="msg-content"></div>
+    </div>
+</template>
+
+<script src="/app.js"></script>
+</body>
+</html>
